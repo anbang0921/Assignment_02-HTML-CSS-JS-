@@ -1,0 +1,534 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+/* 頁面內容置中 */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 切換商品區、詳細頁、購物車頁面時可隱藏多餘元素(懶得改JS) */
+.hidden {
+  display: none !important;
+}
+
+/* 頂部導覽列 */
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* 導覽列排版 商店名稱靠左、導覽按鈕靠右，垂直置中 */
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+.nav_bottom {
+  display: flex;
+  gap: 10px;
+}
+
+/* 導覽列按鈕 */
+.nav-bottom {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: #0f172a;
+  transition: background 0.15s, border-color 0.15s;
+}
+/* 導覽列按鈕被按或滑鼠移動時 變指定顏色 */
+.nav-bottom.active, .nav-bottom:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+/* 購物車按鈕旁的藍色圓形 */
+.badge {
+  display: inline-block;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+.main-content {
+  padding: 32px 20px 40px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 灰色、字體較小的副標題 */
+.subtitle {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+/* 商品列表排版 */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* 單張商品卡片上浮的動畫 */
+.product-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* 加上立體陰影 */
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+/* 不使圖片壓縮變形 */
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background-color: #f1f5f9;
+  padding: 8px;
+  display: block;
+}
+
+/* 商品介紹 */
+.product-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 商品名稱 */
+.product-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* 價格靠左、庫存標籤靠右 */
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* 原價與特價並排對齊 */
+.price-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 被劃掉的原價 */
+.original-price {
+  color: #94a3b8;
+  text-decoration: line-through;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* 特價價格 */
+.price {
+  font-weight: 700;
+  color: #2563eb;
+  font-size: 1.05rem;
+}
+
+/* 尚有庫存 */
+.stock-tag {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* 庫存售完 */
+.stock-tag.sold-out {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* 返回商品頁 */
+.back-bottom {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+/* 滑鼠移到返回按鈕時顯示底線 */
+.back-bottom:hover {
+  text-decoration: underline;
+}
+
+/* 繼續買!買!買!的方框按鈕 */
+.text-bottom {
+  background: #eff6ff;
+  border: 1.5px solid #2563eb;
+  border-radius: 8px;
+  color: #2563eb;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+/* 反白 */
+.text-bottom:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.detail-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+/* 防圖被壓扁 */
+.detail-card img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  background-color: #f1f5f9;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 原價與特價 */
+.detail-price-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 被劃掉的灰色原價 */
+.detail-original-price {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.detail-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.detail-desc {
+  color: #64748b;
+}
+
+.primary-bottom {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.primary-bottom:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+/* 主要按鈕停用時變灰色並顯示禁止游標 */
+.primary-bottom:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* 一鍵清空鍵 */
+.cart-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.clear-bottom {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.clear-bottom:hover {
+  background: #b91c1c;
+}
+
+/* 優惠碼輸入區塊 */
+.promo-box {
+  width: 50%;
+  min-width: 280px;
+  margin-top: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 優惠碼標題文字 */
+.promo-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* 優惠碼輸入框與套用按鈕 */
+.promo-input-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.promo-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.promo-input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* 套用按鈕 */
+.promo-bottom {
+  background: #64748b;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.promo-bottom:hover {
+  background: #475569;
+}
+
+.promo-message {
+  font-size: 0.85rem;
+  color: #dc2626;
+  min-height: 1.2em;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 購物車為空時的提示框 */
+.empty-state {
+  background: #ffffff;
+  border: 1px dashed #e2e8f0;
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.cart-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cart-item-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cart-item img {
+  width: 72px;
+  height: 56px;
+  object-fit: contain;
+  background-color: #f1f5f9;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 數量增減按鈕 */
+.qty-bottom {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.qty-bottom:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 顯示購買數量的數字 */
+.qty-value {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.remove-bottom {
+  background: transparent;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.remove-bottom:hover {
+  background: #fef2f2;
+}
+
+/* 購物車底部結算區 */
+.cart-summary {
+  margin-top: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.discount-info {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+/* 滿三件達標時提示文字 */
+.discount-info.active {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.summary-row {
+  font-size: 1.2rem;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.summary-total {
+  color: #2563eb;
+}
+
+/* 感謝您的蒞臨! */
+.thank-you-footer {
+  margin-top: 48px;
+  padding: 40px 20px 60px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: #f97316;
+}
+
+/* 響應式設計 */
+@media (max-width: 720px) {
+  .detail-card {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-box {
+    width: 100%;
+  }
+}
+
+/* 燃盡了 */

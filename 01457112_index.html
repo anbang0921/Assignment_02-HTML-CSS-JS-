@@ -1,0 +1,115 @@
+<!-- 規定要求
+ 1.至少 5 個商品，每個商品都要有圖片、名稱與價格    
+ 2.點擊商品後會顯示描述與購買按鈕
+ 3.支援「加入購物車」、「移除商品」與「更新數量」
+ 4.購物車頁面必須動態更新總金額
+ 5.每個商品開始時都有預設庫存數量
+   當庫存降為 0 時，購買按鈕應該要停用或顯示 Sold Out
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動式購買網頁</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 id="home-link">邦的商店</h1>
+      <nav class="nav_bottom"> <!-- 導覽頁面中按鈕的部分 -->
+        <button type="button" class="nav-bottom active" id="bottom-shop">
+          商品區
+        </button>
+        <button type="button" class="nav-bottom" id="bottom-cart">
+          購物車 
+            <span class="badge" id="cart-count">
+              0
+            </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 介紹商品  -->
+    <section id="view-products" class="view">
+      <div class="section-header">
+        <h2>電玩日熱賣商品</h2>
+        <p class="subtitle">買你所愛 愛你所買</p>
+        <p class="subtitle">買三件(含以上)全部打87折</p>
+      </div>
+      <div id="product-grid" class="product-grid">
+      </div> <!-- 透過JS動態塞入 -->
+    </section>
+
+    <!-- 整個商品是一個按鈕 按下能選擇要不要買 -->
+    <section id="view-detail" class="view hidden">
+      <button type="button" class="back-bottom" id="bottom-back">
+        &larr; <!-- 左箭頭 -->
+        返回商品頁
+      </button>
+      <div id="product-detail" class="detail-card">
+      </div> <!-- 透過JS動態塞入 -->
+    </section>
+
+    <!-- 購物車清單 -->
+    <section id="view-cart" class="view hidden">
+      <div class="section-header">
+        <h2>您的購物車列表</h2>
+        <button type="button" class="text-bottom" id="bottom-continue">
+          繼續買!買!買! <!-- 按下會自動跳回商品區頁面 -->
+        </button>
+      </div>
+
+      <div id="cart-list" class="cart-list">
+      </div> <!-- 透過JS動態塞入 -->
+
+      <div id="cart-actions" class="cart-actions hidden">
+        <button type="button" class="clear-bottom" id="bottom-clear-cart">
+          一鍵清空
+        </button>
+      </div>
+
+      <!-- 優惠碼輸入(選填) 實際上輸入任何內容都無效 顆顆 -->
+      <div id="promo-box" class="promo-box hidden">
+        <label for="promo-input" class="promo-label">
+          優惠碼：
+        </label>
+        <div class="promo-input-group">
+          <input type="text" id="promo-input" class="promo-input" placeholder="請輸入優惠碼..." />
+          <button type="button" class="promo-bottom" id="bottom-apply-promo">
+            套用
+          </button>
+        </div>
+        <p id="promo-message" class="promo-message"></p>
+      </div>
+
+      <div id="cart-summary" class="cart-summary hidden">
+        <div class="summary-info">
+          <div id="cart-discount-info" class="discount-info"></div>
+          <div class="summary-row">
+            <span>總金額:</span>
+            <span id="cart-original-total" class="original-price hidden"></span>
+            <strong id="cart-total" class="summary-total">0元</strong>
+          </div>
+        </div>
+        <button type="button" class="primary-bottom" id="bottom-checkout">
+          結帳
+        </button>
+      </div>
+
+      <!-- 空購物車顯示"您尚未選購商品" 有商品時顯示"感謝您的蒞臨!" -->
+      <footer class="thank-you-footer">
+        <p id="cart-footer-text">您尚未選購商品</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- 跳轉到JS進行互動式響應 -->
+  <script src="BUY.js"></script>
+</body>
+</html>
